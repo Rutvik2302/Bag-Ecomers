@@ -1,9 +1,12 @@
 const mongoose = require('mongoose');
+const config = require('config');
 
-mongoose.connect('mongodb://localhost:27017/bagapp').then(()=>{
-    console.log("connect")
+const dbgr = require('debug')("development:mongoose");
+
+mongoose.connect(`${config.get("MONGODB_URI")}/bagapp`).then(()=>{
+    dbgr("connect")
 }).catch((err)=>{
-    console.log(err)
+    dbgr(err)
 });
 
 module.exports = mongoose.connection;
